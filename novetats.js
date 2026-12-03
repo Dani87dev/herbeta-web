@@ -9,10 +9,19 @@
   "use strict";
 
   /* canviar-la fa que la finestra torni a sortir sola a qui ja l'havia vist */
-  var VERSIO = "2026-11-26a";
+  var VERSIO = "2026-12-03a";
   var CLAU = "herbeta:novetats-vistes";
 
-  var CANVIS = [];
+  var CANVIS = [
+    {
+      titol: "Quadern de Bosc a l'agenda (missatge del 3 de desembre)",
+      intro: "Ja hi és, en català i en castellà, amb el teu cartell i el text tal com me'l vas enviar:",
+      punts: [
+        "<b>Quadern de Bosc · Cap de setmana creatiu al Refugi</b>: dissabte 30 (10 h) i diumenge 31 de gener (13 h), al Castell d'Alaró, 155 €.",
+        "El botó «Reserva la plaça» porta al teu formulari d'inscripcions."
+      ]
+    }
+  ];
 
   if(!CANVIS.length) return;
 
