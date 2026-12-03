@@ -9,22 +9,17 @@
   "use strict";
 
   /* canviar-la fa que la finestra torni a sortir sola a qui ja l'havia vist */
-  var VERSIO = "2026-11-26a";
+  var VERSIO = "2026-12-03a";
   var CLAU = "herbeta:novetats-vistes";
 
   var CANVIS = [
     {
-      titol: "Agenda al dia (missatge del 26 de novembre)",
-      intro: "Ja hi són els canvis que em vas demanar, en català i en castellà:",
+      titol: "Quadern de Bosc a l'agenda (missatge del 3 de desembre)",
+      intro: "Ja hi és, en català i en castellà, amb el teu cartell i el text tal com me'l vas enviar:",
       punts: [
-        "<b>Bany de Bosc SINCRONIA · Solstici d'Hivern</b>: afegit amb el teu cartell. Diumenge 20 de desembre, de 10 a 13 h, a Biniamar, 30 €.",
-        "<b>Sospirs de Bosc</b>: llevats de l'agenda. Quan en facis un, m'envies la informació i l'hi afegeixo com una activitat més.",
-        "<b>Nit i Alba al Refugi</b>: llevada, ja ha passat."
+        "<b>Quadern de Bosc · Cap de setmana creatiu al Refugi</b>: dissabte 30 (10 h) i diumenge 31 de gener (13 h), al Castell d'Alaró, 155 €.",
+        "El botó «Reserva la plaça» porta al teu formulari d'inscripcions."
       ]
-    },
-    {
-      titol: "Els Sospirs, a la secció de benestar",
-      intro: "La frase que deia que els Sospirs eren setmanals ara diu: «Els Sospirs de Bosc són petites immersions puntuals per mantenir viva la connexió amb la natura. Quan n'hi hagi un de programat, el trobaràs a l'agenda.»"
     }
   ];
 
