@@ -9,10 +9,20 @@
   "use strict";
 
   /* canviar-la fa que la finestra torni a sortir sola a qui ja l'havia vist */
-  var VERSIO = "2026-12-03a";
+  var VERSIO = "2026-12-07a";
   var CLAU = "herbeta:novetats-vistes";
 
-  var CANVIS = [];
+  var CANVIS = [
+    {
+      titol: "Sospir de Bosc a l'agenda (missatge del 7 de desembre)",
+      intro: "Ja hi és, en català i en castellà, amb el teu cartell i el text tal com me'l vas enviar:",
+      punts: [
+        "<b>Sospir de Bosc</b>: dijous 17 de desembre, de 16 a 17:30 h, a Sencelles, 15 €.",
+        "El botó «Reserva la plaça» porta al formulari de contacte de la web. Si tens un formulari d'inscripcions propi, envia'm l'enllaç."
+      ],
+      nota: "Només he corregit «una moment» per «un moment»."
+    }
+  ];
 
   if(!CANVIS.length) return;
 
