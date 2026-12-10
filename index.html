@@ -943,7 +943,6 @@
       <p class="lb__meta"></p>
       <div class="lb__cta"></div>
       <a class="lb__dl" href="" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Descarrega el cartell</a>
-      <button type="button" class="lb__dl lb__flip" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/></svg><span>Gira el cartell</span></button>
       <p class="lb__esc"><kbd>Esc</kbd> per tancar</p>
     </div>
   </div>
@@ -1206,8 +1205,7 @@
      Les activitats fixes no duen data sinó cada (p. ex. 'setmana') i van davant;
      sessions (opcional): les trobades del mes, s'actualitzen cada mes;
      extra (opcional): una línia més davall una sessió que surt de lo normal.
-     cartell (opcional): imatge del cartell; cartell2 (opcional): l'altra cara,
-     es veu girant el cartell ampliat. form (opcional): sense, la
+     cartell (opcional): imatge del cartell. form (opcional): sense, la
      reserva va al formulari de contacte. */
   var agenda=[
     {data:'2026-12-17',t:'Sospir de Bosc · Un bany de bosc breu per sentir la natura',
@@ -1224,8 +1222,7 @@
      meta:['Comuna de Lloret','16 – 17:30 h','Activitat guiada + propostes sensorials + olis essencials + pícnic'],
      desc:'Una passejada sensorial en família per gaudir de la natura amb tots els sentits. Farem un bany de bosc amb propostes pensades per despertar la curiositat, i l’experiència no acabarà al bosc: elaborarem una bosseta aromàtica per endur-nos a casa i reviure el passeig quan vulguem. Mentrestant, descobrirem els olis essencials i els seus beneficis de la mà de Mada (Magic Seeds). Acabarem amb un pícnic.',
      price:'15 € adults · 5 € infants',state:'places',
-     form:'https://forms.gle/ZBZFUdsVReArTaUR7',cartell:'assets/img/cartell-passejada-sensorial-2026-12.jpg',
-     cartell2:'assets/img/cartell-passejada-sensorial-2026-12-info.jpg'},
+     form:'https://forms.gle/ZBZFUdsVReArTaUR7',cartell:'assets/img/cartell-passejada-sensorial-2026-12_full.jpg'},
     {data:'2027-01-30',fins:'2027-01-31',t:'Quadern de Bosc · Cap de setmana creatiu al Refugi',
      meta:['Castell d’Alaró','10 h (dissabte) a 13 h (diumenge)','Passeig botànic i creatiu + taller d’enquadernació + bany de bosc creatiu + mitja pensió al Refugi'],
      desc:'El QUADERN DE BOSC és una proposta d’Herbeta del Bosc i Moix i Moix per viure l’hivern amb calma i presència. Durant dos dies immersos a la natura fabricarem el quadern HIVERN, l’omplirem i el viurem a través de tallers creatius, sensorials i el bany de bosc creatiu de l’estació. Pujarem al Castell d’Alaró, farem nit al Refugi i ens prendrem el temps de fer-ho tot amb molta calma.',
@@ -1300,23 +1297,20 @@
 
   /* cartell ampliat: s'obre des del cartell o la franja de mòbil,
      es tanca amb la X, amb Esc o clicant fora, i torna el focus on era. */
-  var lb=document.getElementById('cartell-lb'), lbFrom=null, lbA=null, lbCara=0;
-  var lbFlip=lb.querySelector('.lb__flip');
-  function lbCartell(){
-    var src=lbCara?lbA.cartell2:lbA.cartell;
-    lb.querySelector('.lb__img').src=src;
-    lb.querySelector('.lb__dl').href=src;
-  }
-  lbFlip.addEventListener('click', function(){ lbCara=1-lbCara; lbCartell(); });
+  var lb=document.getElementById('cartell-lb'), lbFrom=null;
+  /* un cartell apaïsat s'amplia més, que si no la lletra queda massa petita */
+  lb.querySelector('.lb__img').addEventListener('load', function(){
+    this.classList.toggle('lb__img--ample', this.naturalWidth>this.naturalHeight);
+  });
   function lbOpen(a, from){
-    lbFrom=from; lbA=a; lbCara=0;
-    lbFlip.hidden=!a.cartell2;
+    lbFrom=from;
     var img=lb.querySelector('.lb__img');
-    lbCartell(); img.alt='Cartell de '+a.t;
+    img.src=a.cartell; img.alt='Cartell de '+a.t;
     lb.querySelector('.lb__date').textContent=a.quan;
     lb.querySelector('.lb__title').textContent=a.t;
     lb.querySelector('.lb__meta').innerHTML=a.meta.slice(0,2).join(' · ')+(a.meta.length>2?'<br>'+a.meta.slice(2).join(' · '):'');
     lb.querySelector('.lb__cta').innerHTML=agBtn(a);
+    lb.querySelector('.lb__dl').href=a.cartell;
     lb.hidden=false;
     document.documentElement.style.overflow='hidden';
     document.body.style.overflow='hidden';

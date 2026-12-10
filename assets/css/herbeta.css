@@ -465,6 +465,7 @@ section{padding-block:clamp(4rem,8vw,7rem); position:relative; overflow:hidden}
   min-height:100%; padding:clamp(4.5rem,8vh,5rem) var(--gut)}
 .lb__img{display:block; max-height:85vh; max-width:min(48vw,640px); width:auto; height:auto;
   box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.lb__img--ample{max-width:min(62vw,1100px)}
 .lb__info{display:flex; flex-direction:column; align-items:flex-start; gap:.9rem; max-width:320px}
 .lb__date{font-family:var(--f-label); font-size:var(--fs-label); letter-spacing:.18em; text-transform:uppercase; color:rgba(244,239,225,.75)}
 .lb__title{font-size:clamp(2rem,3.4vw,2.6rem); color:#F4EFE1}
@@ -475,8 +476,6 @@ section{padding-block:clamp(4rem,8vw,7rem); position:relative; overflow:hidden}
 .lb__dl{display:inline-flex; align-items:center; gap:.5rem; font-size:.85rem; color:#F4EFE1; text-underline-offset:.2em}
 .lb__dl:hover{color:#E9B79E}
 .lb__dl svg{width:14px; height:14px}
-.lb__flip{font:inherit; font-size:.85rem; background:none; border:0; padding:0; cursor:pointer; text-decoration:underline}
-.lb__flip[hidden]{display:none}
 .lb__esc{display:flex; align-items:center; gap:.6rem; width:100%; margin-top:1.4rem; padding-top:1.4rem;
   border-top:1px solid rgba(244,239,225,.16); font-size:.8rem; color:rgba(244,239,225,.6)}
 .lb__esc kbd{font-family:var(--f-label); font-size:.7rem; padding:.1rem .4rem; border:1px solid rgba(244,239,225,.4); border-radius:2px}
