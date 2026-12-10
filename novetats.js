@@ -15,7 +15,7 @@
   var CANVIS = [
     {
       titol: "Passejada Sensorial Familiar a l'agenda (missatge del 10 de desembre)",
-      intro: "Ja hi és, en català i en castellà, amb els dos cartells junts en un i el text tal com me'l vas enviar:",
+      intro: "Ja hi és, en català i en castellà, amb el cartell i el text tal com me'l vas enviar:",
       punts: [
         "<b>Passejada Sensorial Familiar</b>: 28 de desembre, de 16 a 17:30 h, a la Comuna de Lloret, 15 € adults i 5 € infants.",
         "El botó «Reserva la plaça» porta al teu formulari d'inscripció."

@@ -1222,7 +1222,7 @@
      meta:['Comuna de Lloret','16 – 17:30 h','Activitat guiada + propostes sensorials + olis essencials + pícnic'],
      desc:'Una passejada sensorial en família per gaudir de la natura amb tots els sentits. Farem un bany de bosc amb propostes pensades per despertar la curiositat, i l’experiència no acabarà al bosc: elaborarem una bosseta aromàtica per endur-nos a casa i reviure el passeig quan vulguem. Mentrestant, descobrirem els olis essencials i els seus beneficis de la mà de Mada (Magic Seeds). Acabarem amb un pícnic.',
      price:'15 € adults · 5 € infants',state:'places',
-     form:'https://forms.gle/ZBZFUdsVReArTaUR7',cartell:'assets/img/cartell-passejada-sensorial-2026-12_web.jpg'},
+     form:'https://forms.gle/ZBZFUdsVReArTaUR7',cartell:'assets/img/cartell-passejada-sensorial-2026-12.jpg'},
     {data:'2027-01-30',fins:'2027-01-31',t:'Quadern de Bosc · Cap de setmana creatiu al Refugi',
      meta:['Castell d’Alaró','10 h (dissabte) a 13 h (diumenge)','Passeig botànic i creatiu + taller d’enquadernació + bany de bosc creatiu + mitja pensió al Refugi'],
      desc:'El QUADERN DE BOSC és una proposta d’Herbeta del Bosc i Moix i Moix per viure l’hivern amb calma i presència. Durant dos dies immersos a la natura fabricarem el quadern HIVERN, l’omplirem i el viurem a través de tallers creatius, sensorials i el bany de bosc creatiu de l’estació. Pujarem al Castell d’Alaró, farem nit al Refugi i ens prendrem el temps de fer-ho tot amb molta calma.',
@@ -1298,10 +1298,6 @@
   /* cartell ampliat: s'obre des del cartell o la franja de mòbil,
      es tanca amb la X, amb Esc o clicant fora, i torna el focus on era. */
   var lb=document.getElementById('cartell-lb'), lbFrom=null;
-  /* un cartell apaïsat s'amplia més, que si no la lletra queda massa petita */
-  lb.querySelector('.lb__img').addEventListener('load', function(){
-    this.classList.toggle('lb__img--ample', this.naturalWidth>this.naturalHeight);
-  });
   function lbOpen(a, from){
     lbFrom=from;
     var img=lb.querySelector('.lb__img');

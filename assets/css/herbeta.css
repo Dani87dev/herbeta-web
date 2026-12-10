@@ -465,7 +465,6 @@ section{padding-block:clamp(4rem,8vw,7rem); position:relative; overflow:hidden}
   min-height:100%; padding:clamp(4.5rem,8vh,5rem) var(--gut)}
 .lb__img{display:block; max-height:85vh; max-width:min(48vw,640px); width:auto; height:auto;
   box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
-.lb__img--ample{max-width:min(62vw,1100px)}
 .lb__info{display:flex; flex-direction:column; align-items:flex-start; gap:.9rem; max-width:320px}
 .lb__date{font-family:var(--f-label); font-size:var(--fs-label); letter-spacing:.18em; text-transform:uppercase; color:rgba(244,239,225,.75)}
 .lb__title{font-size:clamp(2rem,3.4vw,2.6rem); color:#F4EFE1}
