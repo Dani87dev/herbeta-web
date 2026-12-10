@@ -1,0 +1,142 @@
+/* ── /new · hero redissenyat ──────────────────────────────
+   Nomes toca la portada; la resta de seccions segueix amb
+   herbeta.css tal qual. */
+.hero--cover{color:#f2ede3}
+.hero--cover .hero__scrim{background:rgba(22,32,25,.5)}
+.hero--cover .hero__grid{grid-template-columns:minmax(0,1fr) minmax(0,300px)}
+
+/* titol */
+.hero--cover h1{font-family:"Gloock",Georgia,serif; font-weight:400;
+  font-size:clamp(2.75rem,7vw,84px); line-height:1.0; letter-spacing:-.02em;
+  max-width:760px; color:#f2ede3}
+.hero--cover h1 em{font-style:normal; color:#e8b595}
+/* el titol baixa el que ocupava l'antetitol que hi havia damunt
+   (17px x 1.4 d'alcada de linia + 1.25rem de marge), i queda on era */
+.hero--cover h1{margin-top:calc(17px * 1.4 + 1.25rem)}
+
+/* capcalera: el logo tocant a l'esquerra de la pantalla i, al costat,
+   la frase en lloc de "Mallorca" */
+.site__in{max-width:none}
+.brand__sub{font-family:"Karla",sans-serif; font-size:15px; font-weight:600;
+  letter-spacing:0; text-transform:none; color:#2b3a2f}
+.nav a{white-space:nowrap; padding-inline:.6rem;
+  transition:color .2s, background-color .2s, border-color .2s, box-shadow .2s}
+/* al passar-hi per sobre: fons verd, lletra blanca i en negreta */
+.nav a:hover{background:#2b3a2f; color:#fff; border-bottom-color:transparent; font-weight:700}
+/* en clicar: s'endinsa com si es premes (ombra interior fosca a dalt i als
+   costats, fons una mica mes fosc i, a l'escriptori, el text baixa un pel) */
+.nav a:active{background:#223027; transition-duration:.05s;
+  box-shadow:inset 0 6px 10px rgba(0,0,0,.45), inset 3px 0 6px rgba(0,0,0,.3),
+    inset -3px 0 6px rgba(0,0,0,.3);
+  text-shadow:0 1px 1px rgba(0,0,0,.4)}
+/* a l'escriptori el verde omple tota l'alcada de la capcalera:
+   des de dalt de tot de la web fins a la foto del hero */
+@media (min-width:861px){
+  .site__in{align-items:stretch}
+  .brand, .lang{align-self:center}
+  .nav{align-self:stretch; align-items:stretch; gap:0; margin-bottom:-1px}
+  .nav a{display:grid; align-content:center; justify-items:center; padding:0 .9rem; border-bottom:0}
+  .nav a:active{padding-top:3px}
+  /* copia invisible del text en negreta: reserva l'amplada de la negreta
+     perque en passar-hi per sobre les altres opcions no es moguin */
+  .nav a::after{content:attr(data-label); font-weight:700; height:0; visibility:hidden;
+    overflow:hidden; pointer-events:none}
+}
+/* entre 861 i 1120 px no hi cap tot el menu i la frase: s'amaga la frase */
+@media (min-width:861px) and (max-width:1120px){ .brand__sub{display:none} }
+@media (max-width:600px){
+  .site__in{gap:.75rem}
+  .brand{gap:.5rem}
+  .brand__sub{font-size:13px; line-height:1.25; max-width:11em}
+}
+/* en mobils molt estrets no hi cap: fora la frase */
+@media (max-width:400px){ .brand__sub{display:none} }
+
+/* paragraf */
+.hero--cover .hero__lead{font-family:"Karla",sans-serif; font-size:clamp(1.0625rem,1.6vw,20px);
+  line-height:1.6; color:#efe8d8; max-width:620px; margin-top:28px}
+
+/* botons */
+.hero--cover .hero__cta{margin-top:36px; gap:16px}
+.hero--cover .btn{border-radius:255px 15px 225px 15px / 15px 225px 15px 255px;
+  min-height:52px; padding:0 30px; font-family:"Karla",sans-serif; font-size:16px;
+  font-weight:600; letter-spacing:0; text-transform:none; text-decoration:none;
+  border:2px solid #fff; background:#fff; color:#2b3a2f;
+  transition:background .2s, border-color .2s, color .2s}
+/* "Veure l'agenda" ve pintat de blanc; l'altre, linia blanca i
+   interior transparent. En passar per damunt de l'altre, s'intercanvien. */
+.hero--cover .btn--ghost{background:transparent; color:#fff}
+.hero--cover .hero__cta:has(.btn:hover, .btn:focus-visible) .btn:not(:hover, :focus-visible){background:transparent; color:#fff}
+.hero--cover .hero__cta .btn:hover,
+.hero--cover .hero__cta .btn:focus-visible{background:#fff; color:#2b3a2f}
+
+/* dades */
+.hero--cover .hero__meta{gap:clamp(1.75rem,5vw,64px); margin-top:56px; padding-top:0; border-top:0}
+.hero--cover .hero__meta div{gap:.3rem}
+.hero--cover .hero__meta .label{font-family:"Karla",sans-serif; font-size:14px; font-weight:400;
+  color:#d8cfb8; text-transform:none; letter-spacing:0}
+.hero--cover .hero__meta strong{font-family:"Gloock",Georgia,serif; font-weight:400;
+  font-size:26px; line-height:1.2; color:#f2ede3}
+
+/* dades a la columna dreta, avall de tot de la portada */
+@media (min-width:861px){
+  .hero--cover .hero__meta{align-self:end; justify-self:end; flex-direction:column;
+    align-items:flex-end; text-align:right; gap:.85rem; margin-top:0;
+    /* surt de la caixa de 1180px i queda a la mateixa distancia de la
+       vora dreta que el logo de la vora esquerra */
+    margin-right:min(0px, (var(--wrap) - 100vw) / 2)}
+  /* cada linia es retalla a l'alçada de majuscula i a la linia base:
+     aixi la distancia entre etiqueta i xifra es mesura de lletra a
+     lletra i surt identica a les tres, sigui quin sigui el text */
+  .hero--cover .hero__meta div{align-items:flex-end; gap:8px}
+  .hero--cover .hero__meta .label,
+  .hero--cover .hero__meta strong{line-height:1; text-box:trim-both cap alphabetic}
+  /* "Des de" dins la mateixa linia, a la mida de "30 € / persona" */
+  .hero--cover .hero__meta strong .label{font:inherit}}
+/* en mobil, una sola columna (abans hero.css en deixava dues i el titol
+   quedava estretissim) */
+@media (max-width:860px){
+  .hero--cover .hero__grid{grid-template-columns:1fr}
+}
+
+/* la portada omple la pantalla sota la capcalera (70px, sticky), aixi
+   la seccio seguent no es veu en obrir; tall pla, sense vora estripada.
+   El contingut queda a dalt i les dades baixen fins al fons. */
+@media (min-width:861px){
+  .hero--cover{min-height:calc(100vh - 70px); min-height:calc(100svh - 70px); align-items:stretch}
+  .hero--cover .hero__grid{grid-template-rows:1fr}
+  /* bloc titol + paragraf + botons: un pel mes a l'esquerra i mes avall */
+  .hero--cover .hero__grid > div:first-child{transform:translate(-56px, 20px)}
+}
+
+@media (max-width:600px){
+  .hero--cover .hero__meta{flex-direction:column; gap:1.1rem}
+  .hero--cover .btn{width:100%; justify-content:center}
+}
+
+/* ── seccio Benestar ── */
+/* mateix format de text que «Un bany de bosc no és una excursió» */
+/* retol «Benestar» mes gran i en taronja */
+/* contingut mes amunt i aire lliure a baix */
+#benestar{padding-top:clamp(2.25rem,4vw,3.5rem)}
+#benestar .stack{gap:1.6rem !important}
+.benestar__top{display:flex; flex-direction:column; gap:1.6rem}
+/* a l'ordinador, la primera vista es retol + titol + caixes;
+   les notes de sota surten en fer scroll */
+@media (min-width:901px) and (min-height:560px){
+  .benestar__top{min-height:calc(100svh - 71px - clamp(2.25rem,4vw,3.5rem) - 4.5rem)}
+}
+.benestar .sheet__margin{margin-bottom:.15rem}
+.benestar .sheet__margin .label{font-family:var(--f-display); font-size:clamp(1.6rem,3vw,2.4rem); line-height:1.04;
+  text-transform:uppercase; letter-spacing:.08em; font-weight:600; color:#D2742C}
+.benestar .sheet__margin .rule{display:none}
+/* titol amb mes forca */
+.benestar .quees__title{font-family:"Caveat",cursive; font-size:clamp(1.9rem,3.6vw,3.5rem); line-height:1; font-weight:700; color:#1F3A2B; text-shadow:0 2px 12px rgba(31,58,43,.22)}
+.benestar .quees__title::after{width:5.5rem; height:4px; background:#D2742C; opacity:1}
+/* el titol en una sola linia a partir de tauleta */
+@media (min-width:700px){ .benestar .quees__title{white-space:nowrap} }
+.benestar__cor{display:inline-block; width:.62em; height:.57em; margin-left:.28em; vertical-align:.02em; fill:#1F3A2B; transform:rotate(-8deg)}
+.benestar__intro{font-weight:500; color:#3F3A35; font-size:1.1rem; line-height:1.68; max-width:62ch}
+.benestar__cards .card p{font-weight:500; color:#3F3A35; font-size:1.02rem; line-height:1.68}
+.benestar__cards .card h3{color:#2B4637}
+.benestar__notes li{font-weight:500; color:#3F3A35; font-size:1rem; line-height:1.6}

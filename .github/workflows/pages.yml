@@ -3,9 +3,10 @@
 #   herbetadelbosc.com          ← branca main (el lloc oficial)
 #   herbetadelbosc.com/wip/     ← branca wip   (textos i preus, per revisar amb na Malena)
 #   herbetadelbosc.com/estil/   ← branca estil (proves visuals)
+#   herbetadelbosc.com/new/     ← branca new   (la nova versio de la web)
 #
-# Es torna a muntar sencer cada vegada que es puja qualsevol de les tres
-# branques. Les dues previsualitzacions no s'enllacen enlloc, no s'indexen
+# Es torna a muntar sencer cada vegada que es puja qualsevol de les quatre
+# branques. Les previsualitzacions no s'enllacen enlloc, no s'indexen
 # a Google i no compten a les estadistiques. Si una previsualitzacio du
 # novetats.js, les seves pagines mostren la finestra amb els canvis per
 # revisar; a la web oficial no hi va mai.
@@ -14,7 +15,7 @@ name: Publica el lloc
 
 on:
   push:
-    branches: [main, wip, estil]
+    branches: [main, wip, estil, new]
   workflow_dispatch:
 
 permissions:
@@ -40,7 +41,7 @@ jobs:
           git clone --quiet --depth 1 --branch main "$REPO" _site
           # la llista de novetats es nomes per a les previsualitzacions
           rm -f _site/novetats.js
-          for branca in wip estil; do
+          for branca in wip estil new; do
             if git ls-remote --exit-code --heads "$REPO" "$branca" >/dev/null; then
               git clone --quiet --depth 1 --branch "$branca" "$REPO" "_site/$branca"
               # totes les pagines de la previsualitzacio (index.html, es/index.html...)

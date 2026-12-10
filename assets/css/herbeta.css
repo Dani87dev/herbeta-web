@@ -32,6 +32,10 @@
 }
 
 *{box-sizing:border-box}
+/* scroll que s'ancora a l'inici de cada seccio quan hi passes a prop;
+   el padding compensa la capcalera fixa (70px + 1px de vora) */
+html{scroll-snap-type:y proximity; scroll-padding-top:71px}
+.page > section{scroll-snap-align:start}
 body{
   margin:0; background:var(--paper); color:var(--ink);
   font-family:var(--f-body); font-size:var(--fs-body); line-height:1.62;
@@ -219,19 +223,89 @@ section{padding-block:clamp(4rem,8vw,7rem); position:relative; overflow:hidden}
   background-position:calc(-110px*var(--k)) calc(-15px*var(--k));
   mix-blend-mode:multiply; flex:none}
 
-.quees__split{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,470px);
-  gap:clamp(2rem,5vw,4rem); align-items:stretch}
-/* la foto pren l'alcada del text: sempre acaben iguals */
-.quees__text{max-width:46ch; display:flex; flex-direction:column}
-.quees__text .h2{margin-bottom:1.4rem}
-/* el text reparteix qualsevol espai sobrant entre els paragrafs,
-   no el deixa tot al final */
-.quees__text .prose{flex:1; justify-content:space-between;
-  font-size:1.115rem; line-height:1.78; gap:1.15rem; max-width:none}
-/* La imatge s'absolutitza: aixi no aporta alcada. Amb height:100%
-   en flux queia a auto (pare d'alcada indeterminada) i es dibuixava
-   a la seva alcada intrinseca, estirant la fila per damunt del text. */
-.figure--quees{height:100%; min-height:380px}
+/* seccio mes ampla i mes baixa que les altres: en una pantalla 16:9
+   o un iPad apaisat hi cap sencera (titol, text i ventall) i respira */
+#quees{padding-top:clamp(2.75rem,5vw,4.25rem)}
+/* a dues columnes, titol + text + ventall omplen la pantalla que queda
+   sota la capcalera (71px), centrats amb aire a dalt i a baix; els
+   quadres Cos/Ment/... queden a sota, fora de la vista. Amb topall
+   perque en pantalles molt altes no quedi un buit exagerat. */
+@media (min-width:901px) and (min-height:560px){
+  #quees{padding-top:0}
+  .quees__split{min-height:min(calc(100svh - 71px), 820px); align-content:center;
+    padding-block:clamp(.75rem,2.5svh,1.75rem); box-sizing:border-box}
+  /* ventall alt: omple la pantalla en lloc de deixar aire a dalt i a baix */
+  #quees .fan{min-height:min(calc(100svh - 71px - 9rem), 480px)}
+}
+/* fons: paper amb ombres de fulles; les ombres cauen a la dreta,
+   darrere el ventall, i el text queda sobre la part clara */
+/* per defecte: ombres verdes, aclarides amb un vel blanc perque la
+   textura quedi subtil */
+#quees{background:linear-gradient(rgba(255,255,255,.62),rgba(255,255,255,.62)),
+  #EEF0E6 url("../img/fons-quees-2.jpg") right center / cover no-repeat}
+/* amb foto de fons, sense les taques d'aquarel·la (tenyien de verd) */
+#quees:not([data-fons="0"]) > .wash{display:none}
+/* PROVISIONAL: comparador de fons (boto .fons-tria a index.html) */
+#quees[data-fons="1"]{background:linear-gradient(rgba(255,255,255,.62),rgba(255,255,255,.62)),
+  #F3EADA url("../img/fons-quees.jpg") right center / cover no-repeat}
+#quees[data-fons="0"]{background:var(--band)}
+.fons-tria{position:absolute; top:1rem; left:1rem; z-index:5; cursor:pointer;
+  width:16px; height:16px; padding:0; border:0; border-radius:50%;
+  background:var(--terra); box-shadow:0 2px 8px -2px rgba(0,0,0,.35)}
+.fons-tria:hover{transform:scale(1.15)}
+#quees > .wrap{max-width:1320px}
+.quees__split{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,520px);
+  gap:clamp(2rem,4.5vw,4.5rem); align-items:stretch}
+/* el text va centrat al costat del ventall */
+.quees__text{max-width:48ch; display:flex; flex-direction:column; justify-content:center}
+/* sense retol: el titol, mes gran, encapcala la columna del text;
+   el ventall, mes alt, marca l'alcada de la seccio */
+.quees__title{font-size:clamp(2.4rem,4.6vw,3.75rem); line-height:1.04; font-weight:600;
+  letter-spacing:-.01em; margin-bottom:clamp(1.2rem,2.4vw,1.7rem);
+  color:#2B4637; text-shadow:0 2px 10px rgba(43,70,55,.18)}
+/* filet terracota curt sota el titol */
+.quees__title::after{content:""; display:block; width:4.5rem; height:3px;
+  margin-top:clamp(.9rem,1.8vw,1.3rem); border-radius:2px; background:var(--terra); opacity:.85}
+/* sobre la foto de fons: lletra una mica mes grossa i fosca */
+.quees__text .prose{font-weight:500; color:#3F3A35;
+  font-size:1.1rem; line-height:1.68; gap:1rem; max-width:none}
+/* ── ventall de cinc lamines ─────────────────────────────────────
+   El contenidor pren l'alcada de la seccio (gairebe tota la pantalla
+   sota la capcalera); les lamines hi van absolutes, girades des de
+   baix com un ventall de cartes: les de fora, darrere; la del mig,
+   al davant. En passar-hi el ratoli, el ventall s'obre una mica mes;
+   en clicar-ne una, passa al davant (data-slot, el canvia un script). */
+.fan{position:relative; height:100%; min-height:380px}
+.fan__plate.photo{position:absolute; inset:2% 15% 0; overflow:visible;
+  transform-origin:50% 100%; transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.fan__plate{cursor:pointer}
+.fan__plate[data-slot="l2"]{transform:translateX(-38%) rotate(-7deg) scale(.85)}
+.fan__plate[data-slot="l1"]{transform:translateX(-20%) rotate(-3.5deg) scale(.92); z-index:1}
+.fan__plate[data-slot="c"] {z-index:2; cursor:default}
+.fan__plate[data-slot="r1"]{transform:translateX(20%) rotate(3.5deg) scale(.92); z-index:1}
+.fan__plate[data-slot="r2"]{transform:translateX(38%) rotate(7deg) scale(.85)}
+.fan__plate:not([data-slot="c"]){box-shadow:0 1px 2px rgba(52,48,48,.05), 0 10px 24px -16px rgba(52,48,48,.28)}
+.fan__plate:focus-visible{outline:2px solid var(--teal); outline-offset:3px}
+@media (hover:hover){
+  .fan:hover .fan__plate[data-slot="l2"]{transform:translateX(-42%) rotate(-9deg) scale(.85)}
+  .fan:hover .fan__plate[data-slot="l1"]{transform:translateX(-24%) rotate(-4.5deg) scale(.92)}
+  .fan:hover .fan__plate[data-slot="r1"]{transform:translateX(24%) rotate(4.5deg) scale(.92)}
+  .fan:hover .fan__plate[data-slot="r2"]{transform:translateX(42%) rotate(9deg) scale(.85)}
+}
+@media (prefers-reduced-motion:reduce){ .fan__plate.photo{transition:none} }
+/* tauleta apaisada (iPad): ventall mes estret, que no surti per la dreta */
+@media (min-width:901px) and (max-width:1200px){
+  .quees__split{grid-template-columns:minmax(0,1fr) minmax(0,360px); gap:clamp(2rem,4vw,3rem)}
+  .fan__plate.photo{inset:3% 14% 0}
+  .fan__plate[data-slot="l2"]{transform:translateX(-30%) rotate(-6deg) scale(.85)}
+  .fan__plate[data-slot="l1"]{transform:translateX(-16%) rotate(-3deg) scale(.92)}
+  .fan__plate[data-slot="r1"]{transform:translateX(16%) rotate(3deg) scale(.92)}
+  .fan__plate[data-slot="r2"]{transform:translateX(30%) rotate(6deg) scale(.85)}
+  .fan:hover .fan__plate[data-slot="l2"]{transform:translateX(-36%) rotate(-8deg) scale(.85)}
+  .fan:hover .fan__plate[data-slot="l1"]{transform:translateX(-19%) rotate(-4deg) scale(.92)}
+  .fan:hover .fan__plate[data-slot="r1"]{transform:translateX(19%) rotate(4deg) scale(.92)}
+  .fan:hover .fan__plate[data-slot="r2"]{transform:translateX(36%) rotate(8deg) scale(.85)}
+}
 
 /* ── muntatge de lamina botanica ────────────────────────────────
    Passe-partout amb marge inferior mes fondo per a la cartela, i
@@ -258,21 +332,12 @@ section{padding-block:clamp(4rem,8vw,7rem); position:relative; overflow:hidden}
 @media (max-width:900px){
   .quees__split{grid-template-columns:1fr}
   .quees__text{max-width:none}
-  /* A una columna el muntatge passa a flux i deixa d'anar per aspect-ratio:
-     el Safari d'iOS no li donava alcada (tots els fills hi van absoluts) i
-     la lamina quedava reduida a la franja del passe-partout, amb la cartela
-     tallada. Ara l'alcada la du la caixa interior amb el padding en % i la
-     cartela va davall, en flux normal. */
-  .figure--quees{height:auto; min-height:0; aspect-ratio:auto; max-height:none;
-    padding-bottom:calc(var(--mat-b) * .32)}
-  .figure--quees .plate__in{position:relative; inset:auto;
-    width:100%; height:0; padding-bottom:75%}
-  .figure--quees figcaption{position:static; margin-top:calc(var(--mat-b) * .40)}
+  /* a una columna el ventall pren alcada propia: padding en % (el Safari
+     d'iOS no dona alcada a una caixa amb tots els fills absoluts) */
+  .fan{height:0; min-height:0; padding-bottom:82%; margin-inline:4%}
 }
-/* en tauleta i movil apaisat la lamina s'estira massa amb el 4:3:
-   la deixam apaisada, com feia abans el max-height */
 @media (min-width:561px) and (max-width:900px){
-  .figure--quees .plate__in{padding-bottom:48%}
+  .fan{padding-bottom:58%; margin-inline:14%}
 }
 
 .contacte__split{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,250px);
