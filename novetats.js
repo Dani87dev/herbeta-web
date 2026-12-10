@@ -12,17 +12,7 @@
   var VERSIO = "2026-12-10a";
   var CLAU = "herbeta:novetats-vistes";
 
-  var CANVIS = [
-    {
-      titol: "Passejada Sensorial Familiar a l'agenda (missatge del 10 de desembre)",
-      intro: "Ja hi és, en català i en castellà, amb el cartell i el text tal com me'l vas enviar:",
-      punts: [
-        "<b>Passejada Sensorial Familiar</b>: 28 de desembre, de 16 a 17:30 h, a la Comuna de Lloret, 15 € adults i 5 € infants.",
-        "El botó «Reserva la plaça» porta al teu formulari d'inscripció."
-      ],
-      nota: "Compte: el 28 de desembre de 2026 és <b>dilluns</b>, no diumenge. La web posa el dia de la setmana tota sola i hi surt «Dilluns 28 de desembre». Si la data bona és un altre dia, digue-m'ho."
-    }
-  ];
+  var CANVIS = [];
 
   if(!CANVIS.length) return;
 
