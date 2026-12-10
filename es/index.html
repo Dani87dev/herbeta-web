@@ -943,6 +943,7 @@
       <p class="lb__meta"></p>
       <div class="lb__cta"></div>
       <a class="lb__dl" href="" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Descarga el cartel</a>
+      <button type="button" class="lb__dl lb__flip" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/></svg><span>Gira el cartel</span></button>
       <p class="lb__esc"><kbd>Esc</kbd> para cerrar</p>
     </div>
   </div>
@@ -1205,7 +1206,8 @@
      Les activitats fixes no duen data sinó cada (p. ex. 'setmana') i van davant;
      sessions (opcional): les trobades del mes, s'actualitzen cada mes;
      extra (opcional): una línia més davall una sessió que surt de lo normal.
-     cartell (opcional): imatge del cartell. form (opcional): sense, la
+     cartell (opcional): imatge del cartell; cartell2 (opcional): l'altra cara,
+     es veu girant el cartell ampliat. form (opcional): sense, la
      reserva va al formulari de contacte. */
   var agenda=[
     {data:'2026-12-17',t:'Sospir de Bosc · Un baño de bosque breve para sentir la naturaleza',
@@ -1218,6 +1220,12 @@
      desc:'El baño de bosque SINCRONIA es una propuesta periódica de Herbeta del Bosc para celebrar la entrada en la nueva estación; en esta ocasión, una forma de vivir de manera consciente el solsticio de invierno. A través de la práctica del baño de bosque (Shinrin-yoku), con propuestas sensoriales en la naturaleza, nos sincronizaremos con el ritmo pausado de la estación. El objetivo del encuentro es cultivar nuestro bienestar a través del contacto con la naturaleza e iniciar el invierno de manera consciente.',
      price:'30 €',state:'places',
      cartell:'../assets/img/cartell-sincronia-hivern-2026-12.jpg'},
+    {data:'2026-12-28',t:'Paseo Sensorial Familiar · Un baño de bosque con manualidad aromática',
+     meta:['Comuna de Lloret','16 – 17:30 h','Actividad guiada + propuestas sensoriales + aceites esenciales + pícnic'],
+     desc:'Un paseo sensorial en familia para disfrutar de la naturaleza con todos los sentidos. Haremos un baño de bosque con propuestas pensadas para despertar la curiosidad, y la experiencia no acabará en el bosque: elaboraremos una bolsita aromática para llevárnosla a casa y revivir el paseo cuando queramos. Mientras tanto, descubriremos los aceites esenciales y sus beneficios de la mano de Mada (Magic Seeds). Acabaremos con un pícnic.',
+     price:'15 € adultos · 5 € niños',state:'places',
+     form:'https://forms.gle/ZBZFUdsVReArTaUR7',cartell:'../assets/img/cartell-passejada-sensorial-2026-12.jpg',
+     cartell2:'../assets/img/cartell-passejada-sensorial-2026-12-info.jpg'},
     {data:'2027-01-30',fins:'2027-01-31',t:'Quadern de Bosc · Fin de semana creativo en el Refugio',
      meta:['Castell d’Alaró','10 h (sábado) a 13 h (domingo)','Paseo botánico y creativo + taller de encuadernación + baño de bosque creativo + media pensión en el Refugio'],
      desc:'El QUADERN DE BOSC es una propuesta de Herbeta del Bosc y Moix i Moix para vivir el invierno con calma y presencia. Durante dos días inmersos en la naturaleza fabricaremos el cuaderno HIVERN, lo llenaremos y lo viviremos a través de talleres creativos, sensoriales y el baño de bosque creativo de la estación. Subiremos al Castell d’Alaró, haremos noche en el Refugio y nos tomaremos el tiempo de hacerlo todo con mucha calma.',
@@ -1292,16 +1300,23 @@
 
   /* cartell ampliat: s'obre des del cartell o la franja de mòbil,
      es tanca amb la X, amb Esc o clicant fora, i torna el focus on era. */
-  var lb=document.getElementById('cartell-lb'), lbFrom=null;
+  var lb=document.getElementById('cartell-lb'), lbFrom=null, lbA=null, lbCara=0;
+  var lbFlip=lb.querySelector('.lb__flip');
+  function lbCartell(){
+    var src=lbCara?lbA.cartell2:lbA.cartell;
+    lb.querySelector('.lb__img').src=src;
+    lb.querySelector('.lb__dl').href=src;
+  }
+  lbFlip.addEventListener('click', function(){ lbCara=1-lbCara; lbCartell(); });
   function lbOpen(a, from){
-    lbFrom=from;
+    lbFrom=from; lbA=a; lbCara=0;
+    lbFlip.hidden=!a.cartell2;
     var img=lb.querySelector('.lb__img');
-    img.src=a.cartell; img.alt='Cartel de '+a.t;
+    lbCartell(); img.alt='Cartel de '+a.t;
     lb.querySelector('.lb__date').textContent=a.quan;
     lb.querySelector('.lb__title').textContent=a.t;
     lb.querySelector('.lb__meta').innerHTML=a.meta.slice(0,2).join(' · ')+(a.meta.length>2?'<br>'+a.meta.slice(2).join(' · '):'');
     lb.querySelector('.lb__cta').innerHTML=agBtn(a);
-    lb.querySelector('.lb__dl').href=a.cartell;
     lb.hidden=false;
     document.documentElement.style.overflow='hidden';
     document.body.style.overflow='hidden';
