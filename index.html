@@ -233,7 +233,7 @@
     <button type="button" class="fons-tria" aria-label="Canvia el fons de la secció" title="Canvia el fons"></button>
     <div class="wrap sheet">
       <div class="stack" style="gap:2.5rem">
-        <div class="quees__split">
+        <div class="polaroid rv">
           <div class="quees__text">
             <h2 class="h2 quees__title">Un bany de bosc no és una excursió</h2>
             <div class="prose">
@@ -242,12 +242,14 @@
               <p>No és una excursió ni una activitat esportiva, sinó una experiència de presència i calma. No cal experiència prèvia ni cap condició física especial.</p>
             </div>
           </div>
-          <div class="fan rv">
-            <figure class="photo plate fan__plate" data-slot="c" tabindex="0" role="button" aria-pressed="true"><span class="plate__in"><img src="assets/img/bany5.jpg" loading="lazy" decoding="async" alt="Un diari obert amb una entrevista sobre els banys de bosc, al costat d'un test amb una planta" style="object-position:center 35%"></span></figure>
-            <figure class="photo plate fan__plate" data-slot="r2" tabindex="0" role="button" aria-pressed="false"><span class="plate__in"><img src="assets/img/bolets-tronc.jpg" loading="lazy" decoding="async" alt="Bolets petits creixent sobre un tronc caigut cobert de molsa, dins el bosc" style="object-position:center 52%"></span></figure>
-            <figure class="photo plate fan__plate" data-slot="l1" tabindex="0" role="button" aria-pressed="false"><span class="plate__in"><img src="assets/img/bany2.jpg" loading="lazy" decoding="async" alt="Una tetera i tassons de colors damunt una manta al bosc, amb coca, dàtils i raïm" style="object-position:center"></span></figure>
-            <figure class="photo plate fan__plate" data-slot="r1" tabindex="0" role="button" aria-pressed="false"><span class="plate__in"><img src="assets/img/bany4.jpg" loading="lazy" decoding="async" alt="Mans que sostenen quaderns pintats amb aquarel·la i fulles seques al voltant d'una rodanxa de tronc" style="object-position:center"></span></figure>
-            <figure class="photo plate fan__plate" data-slot="l2" tabindex="0" role="button" aria-pressed="false"><span class="plate__in"><img src="assets/img/bany1.jpg" loading="lazy" decoding="async" alt="Un grup de dones assegudes sobre pedres en un camp, compartint te i berenar sota un arbre" style="object-position:center 60%"></span></figure>
+          <div class="polaroid__win">
+            <figure class="polaroid__plate is-on"><img src="assets/img/bany5.jpg" loading="lazy" decoding="async" alt="Un diari obert amb una entrevista sobre els banys de bosc, al costat d'un test amb una planta" style="object-position:center 35%"></figure>
+            <figure class="polaroid__plate"><img src="assets/img/bolets-tronc.jpg" loading="lazy" decoding="async" alt="Bolets petits creixent sobre un tronc caigut cobert de molsa, dins el bosc" style="object-position:center 52%"></figure>
+            <figure class="polaroid__plate"><img src="assets/img/bany2.jpg" loading="lazy" decoding="async" alt="Una tetera i tassons de colors damunt una manta al bosc, amb coca, dàtils i raïm" style="object-position:center"></figure>
+            <figure class="polaroid__plate"><img src="assets/img/bany4.jpg" loading="lazy" decoding="async" alt="Mans que sostenen quaderns pintats amb aquarel·la i fulles seques al voltant d'una rodanxa de tronc" style="object-position:center"></figure>
+            <figure class="polaroid__plate"><img src="assets/img/bany1.jpg" loading="lazy" decoding="async" alt="Un grup de dones assegudes sobre pedres en un camp, compartint te i berenar sota un arbre" style="object-position:center 60%"></figure>
+            <button type="button" class="polaroid__btn polaroid__btn--prev" aria-label="Foto anterior">&#8249;</button>
+            <button type="button" class="polaroid__btn polaroid__btn--next" aria-label="Foto següent">&#8250;</button>
           </div>
         </div>
         <div class="benefits rv" id="beneficis"></div>
@@ -1632,6 +1634,16 @@ document.querySelectorAll('.fan').forEach(function(fan){
     site.classList.toggle('is-amagada', y>y0 && y>site.offsetHeight && !obert);
     y0=y;
   },{passive:true});
+})();
+</script>
+<script>
+/* polaroid: fletxes per canviar la foto de dins del marc */
+(function(){
+  var box=document.querySelector('.polaroid'); if(!box) return;
+  var ps=box.querySelectorAll('.polaroid__plate'), i=0;
+  function show(n){ i=(n+ps.length)%ps.length; ps.forEach(function(p,k){ p.classList.toggle('is-on',k===i); }); }
+  box.querySelector('.polaroid__btn--prev').addEventListener('click',function(){ show(i-1); });
+  box.querySelector('.polaroid__btn--next').addEventListener('click',function(){ show(i+1); });
 })();
 </script>
 </body>

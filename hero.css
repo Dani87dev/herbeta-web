@@ -261,7 +261,7 @@
 
 /* fons de Benestar: paper amb ornaments a les cantonades (estirat perque es vegin les quatre) */
 /* el paper ja ve aclarit a la imatge; les senefes verdes conserven el color */
-#benestar{background:#F9F7F2 url("assets/img/fons-benestar.jpg") center / 100% 100% no-repeat}
+#benestar{background:#F9F7F2 url("../assets/img/fons-benestar.jpg") center / 100% 100% no-repeat}
 
 /* la barra s'amaga en baixar i torna en pujar */
 .site{transition:transform .3s ease}
@@ -275,4 +275,25 @@ html{scroll-padding-top:0}
 .page[data-page="home"] > section > .wrap{width:100%}
 
 /* fons de la secció de banys de bosc: la polaroid (fons nou, amb el montatge) */
-#quees[data-fons="2"]{background:#F3EADA url("img/fons-quees-polaroid.jpg") right center / cover no-repeat}
+#quees[data-fons="2"]{background:#F3EADA}
+
+/* polaroid: el marc (fons nou) amb el text a l'esquerra i la foto dins la finestra */
+.polaroid{position:relative; width:100%; max-width:1320px; margin-inline:auto; aspect-ratio:5824/3264;
+  background:#F3EADA url("img/fons-quees-polaroid.jpg") center / 100% 100% no-repeat}
+.polaroid .quees__text{position:absolute; left:4%; top:50%; transform:translateY(-50%); width:50%}
+.polaroid__win{position:absolute; left:64.8%; top:23.9%; width:26.8%; height:47.8%; overflow:hidden; background:#2a2a24}
+.polaroid__plate{position:absolute; inset:0; margin:0; opacity:0; transition:opacity .5s ease}
+.polaroid__plate.is-on{opacity:1}
+.polaroid__plate img{display:block; width:100%; height:100%; object-fit:cover}
+.polaroid__btn{position:absolute; top:50%; transform:translateY(-50%); z-index:2; width:2.3rem; height:2.3rem;
+  border-radius:50%; border:0; background:rgba(248,245,237,.88); color:#1F3A2B; font-size:1.5rem; line-height:1;
+  cursor:pointer; display:grid; place-items:center; box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.polaroid__btn:hover{background:#fff}
+.polaroid__btn:focus-visible{outline:2px solid #D2742C; outline-offset:2px}
+.polaroid__btn--prev{left:.5rem}
+.polaroid__btn--next{right:.5rem}
+@media (max-width:759px){
+  .polaroid{aspect-ratio:auto; background:none; max-width:none; padding-bottom:1rem}
+  .polaroid .quees__text{position:static; transform:none; width:auto; margin-bottom:1.5rem}
+  .polaroid__win{position:relative; left:auto; top:auto; width:100%; height:auto; aspect-ratio:1}
+}
