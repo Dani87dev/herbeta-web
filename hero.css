@@ -122,9 +122,11 @@
 #benestar .stack{gap:1.6rem !important}
 .benestar__top{display:flex; flex-direction:column; gap:1.6rem}
 .benestar .sheet__margin{margin-bottom:.15rem}
-.benestar .sheet__margin .label{font-family:var(--f-display); font-size:clamp(1.6rem,3vw,2.4rem); line-height:1.04;
+.benestar .label{margin:0; font-family:var(--f-display); font-size:clamp(1.6rem,3vw,2.4rem); line-height:1.04;
   text-transform:uppercase; letter-spacing:.08em; font-weight:600; color:#D2742C}
 .benestar .sheet__margin .rule{display:none}
+/* BENESTAR i el titol a la mateixa linia */
+.benestar__cap{display:flex; flex-wrap:wrap; align-items:baseline; column-gap:clamp(1rem,2vw,1.75rem); row-gap:.4rem}
 /* titol amb mes forca */
 .benestar .quees__title{font-family:"Caveat",cursive; font-size:clamp(1.9rem,3.6vw,3.5rem); line-height:1; font-weight:700; color:#1F3A2B; text-shadow:0 2px 12px rgba(31,58,43,.22)}
 .benestar .quees__title::after{width:5.5rem; height:4px; background:#D2742C; opacity:1}
@@ -220,7 +222,7 @@
    branqueta. Les files es comparteixen (subgrid) perque tot quedi
    alineat entre les dues caixes. */
 .benestar__cards .card.card--nova{position:relative; overflow:hidden; isolation:isolate;
-  grid-row:span 5; grid-template-rows:subgrid; row-gap:.85rem; justify-items:center; text-align:center;
+  grid-row:span 3; grid-template-rows:subgrid; row-gap:.85rem; justify-items:center; text-align:center;
   padding:1.6rem 1.9rem 1.7rem; border:1.5px solid #2C443D; border-top:1.5px solid #2C443D; border-radius:22px;
   background:#FBF9F4; box-shadow:0 18px 40px -26px rgba(28,44,38,.45), 0 2px 6px rgba(28,44,38,.06)}
 .card--nova::before, .card--nova::after{content:""; position:absolute; z-index:-1; pointer-events:none;
@@ -228,15 +230,9 @@
 .card--nova::before{top:-4px; right:-6px; width:150px; height:120px; background-image:url("img/branca-dalt.svg")}
 .card--nova::after{bottom:-6px; left:-4px; width:95px; height:115px; background-image:url("img/branca-baix.svg"); opacity:.9}
 .benestar__cards .card--nova > *{align-self:center}
-.benestar__cards .card--nova .card__tag{justify-self:start; display:inline-flex; align-items:center; gap:.45rem;
-  margin:0; padding:.42rem .95rem; border-radius:999px; background:#E6EDE7; color:#2C443D;
-  font-family:"Karla",sans-serif; font-size:.76rem !important; font-weight:700; letter-spacing:.08em;
-  text-transform:uppercase; line-height:1}
-.card--nova .card__tag::after{content:""; width:1.1em; height:1.1em; background:#5E8A5E;
-  -webkit-mask:var(--branqueta) center / contain no-repeat; mask:var(--branqueta) center / contain no-repeat}
 .benestar__cards .card--nova h3{margin:.2rem 0 0; max-width:16ch; white-space:normal !important;
   font-family:var(--f-display); font-weight:600; letter-spacing:.03em; line-height:1.1;
-  font-size:clamp(1.35rem,2.1vw,1.8rem); color:#C46A3A; text-transform:uppercase; text-wrap:balance}
+  font-size:clamp(1.15rem,1.6vw,1.4rem); color:#C46A3A; text-transform:uppercase; text-wrap:balance}
 /* separador: dues linies i una branqueta al mig */
 .card__div{display:flex; align-items:center; gap:.6rem; width:min(62%,220px); height:1rem}
 .card__div::before, .card__div::after{content:""; flex:1; height:1px; background:#D9BFA8}
@@ -244,12 +240,36 @@
 .card__div::before{margin-right:.9rem} .card__div::after{margin-left:.9rem}
 .benestar__cards .card--nova p:not(.card__tag){align-self:start; max-width:46ch; margin:0;
   font-size:.98rem; line-height:1.6; color:#33302C; font-weight:500}
-/* "Saber-ne mes": pastilla clara amb fletxa */
-.benestar__cards .card__mes{align-self:end; display:inline-flex; align-items:center; gap:.5rem; margin-top:.3rem;
-  padding:.6rem 1.35rem; border-radius:999px; border:1.5px solid #9DB3A1; background:#E9F0EA;
-  color:#1F3A2B; font-family:"Karla",sans-serif; font-weight:700; font-size:.95rem; text-decoration:none;
-  transition:background .2s, border-color .2s, color .2s, transform .2s}
-.card__mes span{transition:transform .2s}
-.card__mes:hover{background:#2C443D; border-color:#2C443D; color:#F4EFE4}
-.card__mes:hover span{transform:translateX(3px)}
-.card__mes:focus-visible{outline:2px solid var(--terra); outline-offset:3px}
+
+/* notes amunt i el boto a sota, alineat amb la base de les caixes */
+.benestar__lateral{display:flex; flex-direction:column; gap:1.4rem; align-items:flex-start}
+@media (min-width:1000px){
+  /* notes i boto, junts i centrats en alcada respecte de les caixes */
+  .benestar__fila{align-items:center}
+  /* la columna fa l'amplada del boto, amb el text en una linia */
+  .benestar__fila{grid-template-columns:minmax(0,1fr) auto}
+  .benestar__lateral{width:min-content}
+  .benestar__lateral .btn{white-space:nowrap}
+}
+
+/* en passar per sobre d'una caixa: zoom suau i l'altra s'agrisa */
+@media (hover:hover){
+  .benestar__cards .card--nova{transition:transform .35s ease, filter .35s ease, opacity .35s ease}
+  .benestar__cards .card--nova:hover{transform:scale(1.04); z-index:1}
+  .benestar__cards:has(.card--nova:hover) .card--nova:not(:hover){filter:grayscale(1); opacity:.55}
+}
+
+/* fons de Benestar: paper amb ornaments a les cantonades (estirat perque es vegin les quatre) */
+/* el paper ja ve aclarit a la imatge; les senefes verdes conserven el color */
+#benestar{background:#F9F7F2 url("assets/img/fons-benestar.jpg") center / 100% 100% no-repeat}
+
+/* la barra s'amaga en baixar i torna en pujar */
+.site{transition:transform .3s ease}
+.site.is-amagada{transform:translateY(-100%)}
+
+/* cada seccio de la portada ocupa tota l'alcada de la pantalla (la barra
+   s'amaga en baixar), amb el contingut centrat en vertical */
+html{scroll-padding-top:0}
+.page[data-page="home"] > section:not(.hero--cover){min-height:100vh; min-height:100svh;
+  display:flex; flex-direction:column; justify-content:center; box-sizing:border-box}
+.page[data-page="home"] > section > .wrap{width:100%}

@@ -287,41 +287,38 @@
 
   <section class="benestar" id="benestar">
     <div class="wrap sheet">
-      <div class="sheet__margin">
-        <p class="label">Benestar</p>
-        <div class="rule"></div>
-      </div>
       <div class="stack" style="gap:2rem">
         <div class="benestar__top">
         <div>
+          <div class="benestar__cap">
+          <p class="label">Benestar</p>
           <h2 class="h2 quees__title">Naturalesa que acompanya, natura que cura<svg class="benestar__cor" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21.5 10.3 20C4.3 14.6 0 10.8 0 6.3 0 2.7 2.8 0 6.4 0c2 0 4 .9 5.6 2.4C13.6.9 15.6 0 17.6 0 21.2 0 24 2.7 24 6.3c0 4.5-4.3 8.3-10.3 13.7L12 21.5Z"/></svg></h2>
+          </div>
           <p class="benestar__intro">Un espai per a qui necessita anar a la natura amb un acompanyament més proper: ja sigui per iniciativa pròpia, o perquè un professional de la salut ho recomana. <!-- PROVISIONAL: frase inventada per omplir, pendent del text de na Malena -->Trobades individuals o en petit grup, adaptades a cada persona.</p>
         </div>
         <div class="benestar__fila">
         <div class="grid grid--2 benestar__cards rv">
           <article class="card card--nova">
-            <p class="card__tag">Programes de salut</p>
             <h3>Teràpia de bosc</h3>
             <span class="card__div" aria-hidden="true"></span>
             <p>Programes dissenyats de forma conjunta amb professionals de la salut o entitats socials. El bany de bosc com a eina de prevenció de salut i com a intervenció complementària a processos de cura, que promou alhora la connexió profunda amb la natura.</p>
-            <a class="card__mes" href="#benestar" data-nav="benestar">Saber-ne més <span aria-hidden="true">→</span></a>
           </article>
           <article class="card card--nova">
-            <p class="card__tag">Acompanyament</p>
             <h3>Plans de benestar personalitzats</h3>
             <span class="card__div" aria-hidden="true"></span>
             <p>Un acompanyament dissenyat segons cada persona, ja sigui a partir d'una derivació professional o per iniciativa pròpia. El bany de bosc com a eina principal, complementat amb altres propostes de connexió.</p>
-            <a class="card__mes" href="#benestar" data-nav="benestar">Saber-ne més <span aria-hidden="true">→</span></a>
           </article>
         </div>
+        <div class="benestar__lateral">
         <ul class="benestar__notes">
           <li><span>Un exemple d'aquest acompanyament és el <strong>Cercle de Dones</strong>, programa mensual en col·laboració amb una psicòloga.</span></li>
           <li><span>Els <strong>Sospirs de Bosc</strong> són petites immersions puntuals per mantenir viva la connexió amb la natura. Quan n’hi hagi un de programat, el trobaràs a l’agenda.</span></li>
         </ul>
+          <a class="btn" href="#benestar" data-nav="benestar">Veure els programes de benestar <span class="btn__arrow">→</span></a>
+        </div>
         </div>
         </div>
         <!-- Pendent: barra de dades i imatge de la secció -->
-        <a class="btn" href="#benestar" data-nav="benestar">Veure els programes de benestar <span class="btn__arrow">→</span></a>
       </div>
     </div>
   </section>
@@ -1622,6 +1619,19 @@ document.querySelectorAll('.fan').forEach(function(fan){
     var n=ops[(ops.indexOf(sec.dataset.fons)+1)%ops.length];
     sec.dataset.fons=n;
   });
+})();
+</script>
+<script>
+/* la barra s'amaga en baixar i torna en pujar */
+(function(){
+  var site=document.querySelector('header.site'), tg=document.getElementById('navtoggle'), y0=window.scrollY;
+  if(!site) return;
+  window.addEventListener('scroll',function(){
+    var y=window.scrollY, obert=tg && tg.getAttribute('aria-expanded')==='true';
+    if(Math.abs(y-y0)<6) return;
+    site.classList.toggle('is-amagada', y>y0 && y>site.offsetHeight && !obert);
+    y0=y;
+  },{passive:true});
 })();
 </script>
 </body>
