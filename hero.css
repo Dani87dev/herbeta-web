@@ -273,3 +273,6 @@ html{scroll-padding-top:0}
 .page[data-page="home"] > section:not(.hero--cover){min-height:100vh; min-height:100svh;
   display:flex; flex-direction:column; justify-content:center; box-sizing:border-box}
 .page[data-page="home"] > section > .wrap{width:100%}
+
+/* fons de la secció de banys de bosc: la polaroid (fons nou, amb el montatge) */
+#quees[data-fons="2"]{background:#F3EADA url("img/fons-quees-polaroid.jpg") right center / cover no-repeat}
