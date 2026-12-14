@@ -281,7 +281,7 @@ html{scroll-padding-top:0}
 .polaroid{position:relative; width:100%; max-width:1320px; margin-inline:auto; aspect-ratio:5824/3264;
   background:#F3EADA url("img/fons-quees-polaroid.jpg") center / 100% 100% no-repeat}
 .polaroid .quees__text{position:absolute; left:4%; top:50%; transform:translateY(-50%); width:50%}
-.polaroid__win{position:absolute; left:64.8%; top:23.9%; width:26.8%; height:47.8%; overflow:hidden; background:#2a2a24}
+.polaroid__win{position:absolute; left:78.1%; top:48%; width:23.7%; aspect-ratio:1; transform:translate(-50%,-50%) rotate(-7deg); overflow:hidden; background:#2a2a24}
 .polaroid__plate{position:absolute; inset:0; margin:0; opacity:0; transition:opacity .5s ease}
 .polaroid__plate.is-on{opacity:1}
 .polaroid__plate img{display:block; width:100%; height:100%; object-fit:cover}
@@ -295,5 +295,5 @@ html{scroll-padding-top:0}
 @media (max-width:759px){
   .polaroid{aspect-ratio:auto; background:none; max-width:none; padding-bottom:1rem}
   .polaroid .quees__text{position:static; transform:none; width:auto; margin-bottom:1.5rem}
-  .polaroid__win{position:relative; left:auto; top:auto; width:100%; height:auto; aspect-ratio:1}
+  .polaroid__win{position:relative; left:auto; top:auto; width:100%; transform:none}
 }
