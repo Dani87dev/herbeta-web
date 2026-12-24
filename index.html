@@ -1235,6 +1235,15 @@
      price:'155 €',state:'places',
      form:'https://forms.gle/ZGGiorY7MCBKtdHr8',cartell:'assets/img/cartell-quadern-de-bosc-2027-01.jpg'}
   ];
+  /* Les activitats desapareixen 4 dies després de acabar (les fixes, amb cada, es queden). */
+  (function(){
+    var avui=new Date(); avui.setHours(0,0,0,0);
+    agenda=agenda.filter(function(a){
+      if(a.cada) return true;
+      var fi=dia(a.fins||a.data);
+      return fi.getTime()+4*86400000>=avui.getTime();
+    });
+  })();
   var MESOS=['gener','febrer','març','abril','maig','juny','juliol','agost','setembre','octubre','novembre','desembre'];
   var MESOS_CURT=['gen','febr','març','abr','maig','juny','jul','ag','set','oct','nov','des'];
   var DIES=['Diumenge','Dilluns','Dimarts','Dimecres','Dijous','Divendres','Dissabte'];
