@@ -69,7 +69,7 @@ img,svg{max-width:100%}
 .nav{display:flex; align-items:center; gap:1.4rem}
 .nav a{font-size:.9rem; text-decoration:none; color:var(--ink-2); padding-block:.35rem;
   border-bottom:1px solid transparent; transition:color .2s, border-color .2s}
-.nav a:hover{color:var(--teal); border-bottom-color:var(--terra)}
+.nav a:hover{color:var(--teal)}
 .nav a[aria-current="page"]{color:#F7F5F0; background:var(--teal-deep); border-bottom-color:transparent; padding-inline:.6rem; border-radius:2px}
 .navtoggle{display:none}
 /* selector d'idioma: al mobil queda fora del menu, sempre visible */

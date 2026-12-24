@@ -1533,6 +1533,9 @@
     document.getElementById('nav').classList.remove('is-open');
     document.getElementById('navtoggle').setAttribute('aria-expanded','false');
     show(parts[0], parts[1]);
+    /* només l'opció clicada queda marcada (verd fosc) */
+    document.querySelectorAll('.nav a').forEach(function(x){ x.removeAttribute('aria-current'); });
+    a.setAttribute('aria-current','page');
   });
 
   var tgl=document.getElementById('navtoggle');
