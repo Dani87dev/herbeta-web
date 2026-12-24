@@ -315,14 +315,35 @@ section{padding-block:clamp(4rem,8vw,7rem); position:relative; overflow:hidden}
 .card h3{font-size:var(--fs-h3)}
 .card p{color:var(--ink-2); font-size:var(--fs-sm)}
 
-/* ── benestar ── */
-.benestar__cards .card{border-top:2px solid var(--teal)}
-.benestar__cards .card + .card{border-top-color:var(--terra)}
-.benestar__notes{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:.6rem; max-width:68ch}
-.benestar__notes li{display:flex; gap:.7rem; align-items:baseline; font-size:var(--fs-sm); color:var(--ink-2)}
-.benestar__notes li::before{content:""; width:5px; height:5px; border-radius:50%; background:var(--terra); flex:none; transform:translateY(-2px)}
-.benestar__notes strong{color:var(--ink); font-weight:600}
-.benestar .btn{align-self:flex-start}
+/* ── benestar (referència v7) ── */
+.benestar{box-sizing:border-box; padding:66px 32px; font-family:'Karla',sans-serif; color:#2e302c;
+  background:var(--paper) url('../img/fons-fondo88.png') center/cover no-repeat}
+.benestar *,.benestar *::before{box-sizing:border-box}
+.benestar__inner{max-width:1076px; margin:0 auto}
+.benestar__etiqueta{margin:0 0 8px; font-family:'Nanum Pen Script',cursive; font-size:38px; line-height:1; color:#98502f; transform:rotate(-2deg); transform-origin:left center}
+.benestar__titol{margin:0; font-family:'Newsreader',serif; font-weight:400; font-size:clamp(36px,3.6vw,52px); line-height:1.12; letter-spacing:-0.01em}
+.benestar__titol em{font-style:italic; color:#3f5b59}
+.benestar__intro{margin:18px 0 0; max-width:720px; font-family:'Newsreader',serif; font-size:21px; line-height:1.5; color:#4a4c46}
+.benestar__caixes{margin-top:40px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px}
+.benestar__caixa{position:relative; padding:40px 46px 44px}
+.benestar__caixa::before{content:""; position:absolute; inset:0; background:url("../img/paper-1.webp") center/100% 100% no-repeat; filter:drop-shadow(0 1px 1px rgba(60,58,48,.28)) drop-shadow(0 8px 14px rgba(60,58,48,.14))}
+.benestar__caixa:nth-child(2)::before{background-image:url("../img/paper-2.webp")}
+.benestar__caixa>*{position:relative}
+.benestar__caixa h3{margin:0 0 8px; font-family:'Overlock',sans-serif; font-weight:700; font-size:30px; line-height:1.1; color:#98502f}
+.benestar__caixa p{margin:0; font-size:16.5px; line-height:1.6; color:#4a4c46}
+.benestar__llista{margin:36px 0 0; padding:0; list-style:none; max-width:760px; display:grid; gap:14px}
+.benestar__llista li{display:flex; gap:12px; align-items:flex-start; font-size:16.5px; line-height:1.6; color:#4a4c46}
+.benestar__llista svg{flex:none; margin-top:7px}
+.benestar__llista strong{font-family:'Nanum Pen Script',cursive; font-weight:400; font-size:29px; line-height:1; color:#3f5b59}
+.benestar__boto{margin-top:36px; display:inline-flex; align-items:center; min-height:52px; padding:0 28px; background:#4a6866; border-radius:255px 18px 225px 18px / 18px 225px 18px 255px; color:#fbfaf5; font-size:16px; font-weight:600; text-decoration:none; transition:background-color .2s}
+.benestar__boto:hover{background:#3f5b59}
+.benestar__boto:focus-visible{outline:2px solid #98502f; outline-offset:3px}
+@media (max-width:760px){
+  .benestar{padding:56px 20px}
+  .benestar__caixes{grid-template-columns:minmax(0,1fr); gap:20px}
+  .benestar__caixa{padding:34px 30px 38px}
+  .benestar__caixa h3{font-size:27px}
+}
 /* pagina de benestar */
 .objectius{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
 .objectius .card{border-top:2px solid var(--teal)}
@@ -593,87 +614,23 @@ section{padding-block:clamp(4rem,8vw,7rem); position:relative; overflow:hidden}
   text-shadow:0 1px 3px rgba(16,22,18,.85), 0 2px 12px rgba(16,22,18,.5);
 }
 
-/* ── halo verd i lila ───────────────────────────────────────────
-   Dues ombres del mateix radi desplacades a banda i banda: el verd
-   surt per l'esquerra, el lila per la dreta i es fonen al centre.
-   A sota, una ombra neutra fonda que manté la targeta damunt terra. */
-.dark--photo .trio__item{
-  border-radius:10px;
-  box-shadow:-16px 20px 48px -20px rgba(141,196,158,.52),
-              16px 20px 48px -20px rgba(176,146,214,.46),
-              0 22px 46px -26px rgba(0,0,0,.78),
-              inset 0 1px 0 rgba(255,238,206,.10);
-}
-.dark--photo .trio__item:hover{
-  box-shadow:-20px 26px 60px -20px rgba(141,196,158,.70),
-              20px 26px 60px -20px rgba(176,146,214,.62),
-              0 30px 58px -26px rgba(0,0,0,.82),
-              inset 0 1px 0 rgba(255,238,206,.16);
-}
-
-/* ── cos de la targeta en blanc ─────────────────────────────────
-   La foto queda a dalt i el text davall sobre paper: la targeta es
-   llegeix com una fitxa d'herbari damunt la terra fosca. */
-.dark--photo .trio__body{background:#FCFAF5}
-.dark--photo .trio__item h3{color:var(--ink)}
-.dark--photo .trio__item h3::before{background:#4F5B33}
-.dark--photo .trio__item p{color:var(--ink-2)}
-/* sense degradat al peu de la foto: davall hi ha paper, no fosca */
-.dark--photo .trio__ph::after{display:none}
-.dark--photo .trio__ph img{filter:saturate(.96) brightness(.98)}
-
-/* ── boto verd oliva ── */
-.dark--photo .trio__item .btn{
-  background:#4F5B33; border-color:#4F5B33; color:#F5F2E6; font-weight:600;
-}
-.dark--photo .trio__item .btn:hover{
-  background:#616F41; border-color:#616F41; color:#FFFDF4;
-}
-/* la llum ja la du la foto: fora l'espelma d'aquesta seccio */
+/* ── home · públics (cada grup) ── */
 .dark--photo::after{display:none}
-/* les targetes deixen entreveure la terra del bosc */
-.dark--photo .trio__item{
-  background:linear-gradient(180deg, rgba(255,232,190,.05), rgba(255,232,190,0) 38%), rgba(45,57,50,.90);
-  backdrop-filter:blur(3px);
-}
-
-/* ── tres pots a la vitrina ─────────────────────────────────────
-   Sense halo de color: un filet de llauto, un reflex calid al
-   caire de dalt i una ombra fonda i neutra, com un objecte posat
-   damunt un prestatge. */
-.trio{display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:clamp(1.1rem,2.2vw,1.8rem)}
-.trio__item{display:flex; flex-direction:column; overflow:hidden; border-radius:2px;
-  background:linear-gradient(180deg, rgba(255,232,190,.06), rgba(255,232,190,0) 38%), var(--dk-2);
-  border:1px solid var(--brass-soft);
-  box-shadow:0 20px 44px -24px rgba(0,0,0,.80),
-             inset 0 1px 0 rgba(255,238,206,.09);
-  transition:transform .45s cubic-bezier(.2,.7,.3,1), box-shadow .45s ease, border-color .45s ease}
-.trio__item:hover{transform:translateY(-4px); border-color:rgba(192,160,99,.55);
-  box-shadow:0 28px 56px -24px rgba(0,0,0,.85),
-             inset 0 1px 0 rgba(255,238,206,.16)}
-/* la foto va a sang dins de la targeta; el coixi el posa el cos */
-.trio__ph{position:relative; aspect-ratio:16/9; overflow:hidden; background:#242D27}
-.trio__ph img{width:100%; height:100%; object-fit:cover; display:block;
-  filter:saturate(.88) brightness(.9);
-  transition:transform .7s cubic-bezier(.2,.7,.3,1)}
-.trio__item:hover .trio__ph img{transform:scale(1.045)}
-/* degradat al peu: la foto s'enfonsa dins la targeta en lloc de retallar-s'hi */
-.trio__ph::after{content:""; position:absolute; inset:0; pointer-events:none;
-  background:linear-gradient(180deg, rgba(51,63,55,0) 50%, rgba(51,63,55,.66) 100%)}
-.trio__body{flex:1; display:flex; flex-direction:column; gap:.8rem;
-  padding:clamp(1.35rem,2.4vw,1.85rem)}
-.trio__item h3{font-family:var(--f-display); font-weight:500; font-size:1.24rem;
-  line-height:1.2; color:#F4EFE1; position:relative; padding-top:.85rem}
-.trio__item h3::before{content:""; position:absolute; top:0; left:0;
-  width:2.1rem; height:1px; background:var(--brass)}
-.trio__item p{font-size:var(--fs-sm); line-height:1.6; color:#B9C0B0; flex:1}
-.trio__item .btn{align-self:flex-start; margin-top:.35rem}
+#publics .wrap{max-width:1344px; margin:0 auto; padding:0 32px}
+#publics .pub__titol{max-width:900px; margin:0; font-family:'Newsreader',Georgia,serif; font-weight:400; font-size:clamp(38px,3.8vw,70px); line-height:1.06; letter-spacing:-.015em; color:#f6f2e6; text-shadow:none}
+#publics .pub__titol span{color:#f0d08c; font-style:normal}
+#publics .pub__grid{margin-top:20px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px}
+#publics .pub__item{display:flex; flex-direction:column; background:none; border:0; border-radius:0; box-shadow:none; backdrop-filter:none; transform:none}
+#publics .pub__ph{display:block; width:100%; height:500px; overflow:hidden; background:none}
+#publics .pub__ph::after{display:none}
+#publics .pub__ph img{display:block; width:100%; height:100%; object-fit:cover; border-radius:0; border:0; filter:saturate(.82) contrast(1.03); box-shadow:0 2px 5px rgba(14,20,14,.3), 0 16px 34px rgba(14,20,14,.38); transition:none; transform:none}
+#publics .pub__body{flex:1; display:flex; flex-direction:column; padding:0; margin-top:28px; background:none}
+#publics .pub__nom{margin:0; font-family:'Newsreader',Georgia,serif; font-weight:400; font-size:37px; line-height:1.1; color:#f6f2e6; padding:0; position:static}
+#publics .pub__nom::before{display:none}
+#publics .pub__txt{margin:14px 0 24px; max-width:370px; font-family:'Karla',sans-serif; font-size:18px; line-height:1.55; color:#f3efe2; flex:none}
+#publics .pub__boto{margin-top:auto; align-self:flex-start; display:inline-flex; align-items:center; min-height:50px; padding:0 26px; background:#f6f2e6; color:#2f3d30; font-family:'Karla',sans-serif; font-size:17px; font-weight:600; text-decoration:none; border:0; border-radius:255px 18px 225px 18px / 18px 225px 18px 255px}
 @media (max-width:860px){
-  .trio{grid-template-columns:1fr; gap:1.4rem}
-}
-@media (prefers-reduced-motion:reduce){
-  .trio__item,.trio__item:hover{transform:none}
+  #publics .pub__grid{grid-template-columns:minmax(0,1fr); gap:52px}
 }
 
 /* botons damunt fons fosc */
