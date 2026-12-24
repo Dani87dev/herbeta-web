@@ -70,7 +70,7 @@ img,svg{max-width:100%}
 .nav a{font-size:.9rem; text-decoration:none; color:var(--ink-2); padding-block:.35rem;
   border-bottom:1px solid transparent; transition:color .2s, border-color .2s}
 .nav a:hover{color:var(--teal); border-bottom-color:var(--terra)}
-.nav a[aria-current="page"]{color:var(--teal); border-bottom-color:var(--terra)}
+.nav a[aria-current="page"]{color:#F7F5F0; background:var(--teal-deep); border-bottom-color:transparent; padding-inline:.6rem; border-radius:2px}
 .navtoggle{display:none}
 /* selector d'idioma: al mobil queda fora del menu, sempre visible */
 .lang{display:flex; align-items:center; gap:.45rem; font-family:var(--f-label); font-size:.68rem;
