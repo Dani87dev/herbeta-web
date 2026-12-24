@@ -330,20 +330,12 @@
   </section>
 
   <section id="agenda" style="background:var(--paper-2)">
-    <div class="wrap sheet">
-      <div class="sheet__margin">
-        <p class="label">Agenda</p>
-        <div class="rule"></div>
-        <p class="label">Activitats obertes</p>
-      </div>
-      <div class="stack" style="gap:2rem">
-        <div>
-          <h2 class="h2">Properes activitats</h2>
-          <p class="lead">Places limitades. Reserva la teva plaça amb el formulari de cada activitat.</p>
-        </div>
-        <div class="ag" id="agenda-list"></div>
-        <p class="formnote">Les places es confirmen per correu i el pagament es fa per Bizum o transferència abans de l'activitat. Si una data és plena, t'avisam de la següent.</p>
-      </div>
+    <div class="ag-wrap">
+      <p class="ag-etiqueta">Agenda · Activitats obertes</p>
+      <h2 class="ag-titol">Properes activitats</h2>
+      <p class="ag-frase">Places limitades. Reserva la teva plaça amb el formulari de cada activitat.</p>
+      <div class="ag" id="agenda-list"></div>
+      <p class="formnote">Les places es confirmen per correu i el pagament es fa per Bizum o transferència abans de l'activitat. Si una data és plena, t'avisam de la següent.</p>
     </div>
   </section>
 
@@ -1269,34 +1261,35 @@
         ? '<a class="btn" href="'+a.form+'" target="_blank" rel="noopener">Reserva la plaça <span class="btn__arrow">→</span></a>'
         : '<a class="btn" href="#contacte" data-nav="home#contacte">Reserva la plaça <span class="btn__arrow">→</span></a>';
   }
+  function agBoto(a){
+    return a.state==='full'
+      ? '<a class="ag__boto ag__boto--alt" href="#contacte" data-nav="home#contacte">Llista d’espera</a>'
+      : a.form
+        ? '<a class="ag__boto" href="'+a.form+'" target="_blank" rel="noopener">Reserva la plaça</a>'
+        : '<a class="ag__boto" href="#contacte" data-nav="home#contacte">Reserva la plaça</a>';
+  }
   set('agenda-list', agenda.map(function(a,i){
-    var tag = a.state==='full'
-      ? '<span class="tag tag--full">Places exhaurides</span>'
-      : a.state==='limitades'
-        ? '<span class="tag">Places molt limitades</span>'
-        : '<span class="tag">Places obertes</span>';
+    var places = a.state==='full' ? 'Places exhaurides' : a.state==='limitades' ? 'Places molt limitades' : 'Places obertes';
     var label='Amplia el cartell de '+a.t;
+    var parts=a.t.split(' · ');
+    var titol=parts[0], sub=parts.slice(1).join(' · ');
+    var dsem = a.data ? DIES[dia(a.data).getDay()] : '';
+    var quan = [dsem, a.meta[1], a.meta[0]].filter(Boolean).join(' · ');
     var aside = a.cartell
       ? '<button type="button" class="ag__poster" data-cartell="'+i+'" aria-label="'+label+'">'+
-          '<span class="ag__paper"><img src="'+a.cartell+'" alt="Cartell de '+a.t+'" loading="lazy"></span>'+
-          '<span class="ag__stamp'+(a.cada?' ag__stamp--rec':'')+'" aria-hidden="true"><b>'+a.dia+'</b><small>'+a.mesCurt+'</small></span>'+
-          '<span class="ag__zoom" aria-hidden="true">'+ZOOM+'</span></button>'
-      : '<div class="ag__blank'+(a.cada?' ag__blank--rec':'')+'" aria-hidden="true"><b>'+a.dia+'</b><small>'+a.mes+'</small></div>';
-    var strip = a.cartell
-      ? '<button type="button" class="ag__strip" data-cartell="'+i+'" aria-label="'+label+'">'+
-          '<img src="'+a.cartell+'" alt="Cartell de '+a.t+'" loading="lazy">'+
-          '<span>Veure el cartell<small>Toca per ampliar</small></span>'+ZOOM+'</button>'
-      : '';
+          '<span class="ag__paper"><img src="'+a.cartell+'" alt="Cartell de '+a.t+'" loading="lazy"></span></button>'
+      : '<div class="ag__blank" aria-hidden="true"><b>'+a.dia+'</b><small>'+a.mes+'</small></div>';
     return '<article class="ag__item rv">'+
       '<div class="ag__aside">'+aside+'</div>'+
       '<div class="ag__body">'+
-        '<div class="ag__top"><span class="ag__mdate'+(a.cada?' ag__mdate--rec':'')+'" aria-hidden="true"><b>'+a.dia+'</b><small>'+a.mes+'</small></span>'+tag+'</div>'+
-        '<h3>'+a.t+'</h3>'+
-        '<div class="ag__meta">'+[a.quan].concat(a.meta).map(function(x){return '<span>'+x+'</span>';}).join('<span aria-hidden="true">·</span>')+'</div>'+
+        '<div class="ag__data"><b>'+a.dia+'</b><span>'+a.mes+'</span></div>'+
+        '<h3 class="ag__titol">'+titol+'</h3>'+
+        (sub?'<p class="ag__sub">'+sub+'</p>':'')+
+        '<p class="ag__quan">'+quan+'</p>'+
+        (a.meta[2]?'<p class="ag__inclou">'+a.meta[2]+'</p>':'')+
         '<p class="ag__desc">'+a.desc+'</p>'+
         (a.sessions ? sessions(a.sessions) : '')+
-        strip+
-        '<div class="ag__actions">'+agBtn(a)+'<span class="ag__price">'+a.price+'</span></div>'+
+        '<div class="ag__actions">'+agBoto(a)+'<span class="ag__preu">'+a.price+'</span><span class="ag__places">'+places+'</span></div>'+
       '</div></article>';
   }).join(''));
 
