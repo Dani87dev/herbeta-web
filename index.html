@@ -1594,5 +1594,32 @@
 </script>
 <!-- Cloudflare Web Analytics — sense galetes, sense dades personals. -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2fa700b649f342d383d97cc952b3555a"}'></script>
+<div class="nadal" id="nadal" role="dialog" aria-modal="true" aria-label="Bon Nadal">
+  <div class="nadal__nieve" aria-hidden="true"></div>
+  <div class="nadal__box">
+    <button type="button" class="nadal__close" aria-label="Tancar">&times;</button>
+    <img src="assets/img/bon-nadal.jpg" alt="Bon Nadal, Herbeta del bosc">
+  </div>
+</div>
+<script>
+(function(){
+  var w=document.getElementById('nadal');
+  function tanca(){ w.hidden=true; }
+  w.querySelector('.nadal__close').addEventListener('click', tanca);
+  w.addEventListener('click', function(e){ if(e.target===w) tanca(); });
+  var neu=w.querySelector('.nadal__nieve');
+  for(var n=0;n<48;n++){
+    var f=document.createElement('i');
+    var s=3+Math.random()*6;
+    f.style.left=(Math.random()*100)+'%';
+    f.style.setProperty('--s',s.toFixed(1)+'px');
+    f.style.setProperty('--d',(9+Math.random()*9).toFixed(1)+'s');
+    f.style.setProperty('--t',(-Math.random()*18).toFixed(1)+'s');
+    f.style.setProperty('--x',(Math.random()*80-40).toFixed(0)+'px');
+    neu.appendChild(f);
+  }
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && !w.hidden) tanca(); });
+})();
+</script>
 </body>
 </html>
