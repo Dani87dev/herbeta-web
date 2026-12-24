@@ -779,7 +779,7 @@ footer{background:var(--teal-deep); color:#C8D3D2; padding-block:clamp(3rem,6vw,
   font-family:var(--f-label); font-size:.66rem; letter-spacing:.1em; text-transform:uppercase; color:#9FB0AF}
 
 /* ── revelat ── */
-.rv{opacity:0; transform:translateY(14px); transition:opacity .7s ease, transform .7s ease}
+.rv{opacity:0; transform:translateY(14px); transition:opacity .3s ease, transform .3s ease}
 .rv.in{opacity:1; transform:none}
 @media (prefers-reduced-motion:reduce){
   .rv{opacity:1; transform:none; transition:none}
