@@ -63,6 +63,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Karla:wght@300..700&family=Courier+Prime:wght@400;700&display=swap">
 
+<link rel="preload" as="image" href="../assets/img/bon-nadal.webp" fetchpriority="high">
 <link rel="stylesheet" href="../assets/css/herbeta.css">
 </head>
 <body>
@@ -1588,5 +1589,37 @@
 </script>
 <!-- Cloudflare Web Analytics — sense galetes, sense dades personals. -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2fa700b649f342d383d97cc952b3555a"}'></script>
+<div class="nadal" id="nadal" hidden role="dialog" aria-modal="true" aria-label="Bon Nadal">
+  <div class="nadal__nieve" aria-hidden="true"></div>
+  <div class="nadal__box">
+    <button type="button" class="nadal__close" aria-label="Cerrar">&times;</button>
+    <img src="../assets/img/bon-nadal.webp" fetchpriority="high" alt="Bon Nadal, Herbeta del bosc">
+  </div>
+</div>
+<script>
+(function(){
+  var w=document.getElementById('nadal');
+  function tanca(){ w.hidden=true; }
+  /* s'obre quan la imatge ja ha arribat; si falla, no surt */
+  var foto=w.querySelector('.nadal__box img');
+  function obre(){ w.hidden=false; }
+  if(foto.complete){ if(foto.naturalWidth) obre(); }
+  else foto.addEventListener('load', obre, {once:true});
+  w.querySelector('.nadal__close').addEventListener('click', tanca);
+  w.addEventListener('click', function(e){ if(e.target===w) tanca(); });
+  var neu=w.querySelector('.nadal__nieve');
+  for(var n=0;n<48;n++){
+    var f=document.createElement('i');
+    var s=3+Math.random()*6;
+    f.style.left=(Math.random()*100)+'%';
+    f.style.setProperty('--s',s.toFixed(1)+'px');
+    f.style.setProperty('--d',(9+Math.random()*9).toFixed(1)+'s');
+    f.style.setProperty('--t',(-Math.random()*18).toFixed(1)+'s');
+    f.style.setProperty('--x',(Math.random()*80-40).toFixed(0)+'px');
+    neu.appendChild(f);
+  }
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && !w.hidden) tanca(); });
+})();
+</script>
 </body>
 </html>
