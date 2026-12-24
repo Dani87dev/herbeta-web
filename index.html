@@ -63,6 +63,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Karla:wght@300..700&family=Courier+Prime:wght@400;700&display=swap">
 
+<link rel="preload" as="image" href="assets/img/bon-nadal.webp" fetchpriority="high">
 <link rel="stylesheet" href="assets/css/herbeta.css">
 </head>
 <body>
@@ -248,7 +249,7 @@
               <p>No és una excursió ni una activitat esportiva, sinó una experiència de presència i calma. No cal experiència prèvia ni cap condició física especial.</p>
             </div>
           </div>
-          <figure class="photo figure--quees plate rv"><span class="plate__in"><img src="assets/img/bolets-tronc.jpg" loading="lazy" decoding="async" alt="Bolets petits creixent sobre un tronc caigut cobert de molsa, dins el bosc" style="object-position:center 52%"></span><figcaption>Bolets sobre fusta morta · Mallorca</figcaption></figure>
+          <figure class="photo figure--quees plate rv"><span class="plate__in"><img src="assets/img/bolets-tronc.webp" loading="lazy" decoding="async" alt="Bolets petits creixent sobre un tronc caigut cobert de molsa, dins el bosc" style="object-position:center 52%"></span><figcaption>Bolets sobre fusta morta · Mallorca</figcaption></figure>
         </div>
         <div class="benefits rv" id="beneficis"></div>
       </div>
@@ -335,7 +336,7 @@
   </section>
 
   <section id="publics" class="dark dark--photo">
-    <div class="bosc-bg"><img src="assets/img/bosc-fons.jpg" loading="lazy" decoding="async" alt="" aria-hidden="true"><span class="bosc-veil"></span></div>
+    <div class="bosc-bg"><img src="assets/img/bosc-fons.webp" loading="lazy" decoding="async" alt="" aria-hidden="true"><span class="bosc-veil"></span></div>
     <div class="wrap sheet">
       <div class="sheet__margin">
         <p class="label">Per a qui</p>
@@ -1377,8 +1378,8 @@
      Imatges provisionals: cal substituir-les per material propi. */
   var PUB={
     particular:'assets/img/public-particulars.jpg',
-    escola:'assets/img/public-escoles.jpg',
-    agro:'assets/img/public-agroturisme.jpg'
+    escola:'assets/img/public-escoles.webp',
+    agro:'assets/img/public-agroturisme.webp'
   };
   var publics=[
     ['Particulars i fam\u00edlies','Activitats obertes d\u2019agenda, celebracions i experi\u00e8ncies a mida per a grups redu\u00efts.','home#agenda','Veure l\u2019agenda','particular','center 34%','Un grup fent una activitat guiada dins un bosc de pins'],
@@ -1396,11 +1397,11 @@
   /* ── home: botiga ──
      Productes i imatges d’exemple: cal substituir-los per material propi. */
   var PROD={
-    postals:'assets/img/botiga-postals.jpg',
+    postals:'assets/img/botiga-postals.webp',
     lamines:'assets/img/botiga-lamines.jpg',
-    quadres:'assets/img/botiga-quadres.jpg',
-    bossa:'assets/img/botiga-bossa-tela.jpg',
-    quadern:'assets/img/botiga-quadern.jpg'
+    quadres:'assets/img/botiga-quadres.webp',
+    bossa:'assets/img/botiga-bossa-tela.webp',
+    quadern:'assets/img/botiga-quadern.webp'
   };
   var shop=[
     ['Postals il\u00b7lustrades','S\u00e8rie flora de Mallorca','des de 4 \u20ac','postals','center'],
@@ -1594,17 +1595,22 @@
 </script>
 <!-- Cloudflare Web Analytics — sense galetes, sense dades personals. -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2fa700b649f342d383d97cc952b3555a"}'></script>
-<div class="nadal" id="nadal" role="dialog" aria-modal="true" aria-label="Bon Nadal">
+<div class="nadal" id="nadal" hidden role="dialog" aria-modal="true" aria-label="Bon Nadal">
   <div class="nadal__nieve" aria-hidden="true"></div>
   <div class="nadal__box">
     <button type="button" class="nadal__close" aria-label="Tancar">&times;</button>
-    <img src="assets/img/bon-nadal.jpg" alt="Bon Nadal, Herbeta del bosc">
+    <img src="assets/img/bon-nadal.webp" fetchpriority="high" alt="Bon Nadal, Herbeta del bosc">
   </div>
 </div>
 <script>
 (function(){
   var w=document.getElementById('nadal');
   function tanca(){ w.hidden=true; }
+  /* s'obre quan la imatge ja ha arribat; si falla, no surt */
+  var foto=w.querySelector('.nadal__box img');
+  function obre(){ w.hidden=false; }
+  if(foto.complete){ if(foto.naturalWidth) obre(); }
+  else foto.addEventListener('load', obre, {once:true});
   w.querySelector('.nadal__close').addEventListener('click', tanca);
   w.addEventListener('click', function(e){ if(e.target===w) tanca(); });
   var neu=w.querySelector('.nadal__nieve');
